@@ -46,11 +46,11 @@ export default function Register() {
           Create an Account
         </Typography>
         <Box component="form" onSubmit={handleSubmit(onSubmit)}>
-          <TextField label="Full Name" fullWidth margin="normal" {...register('fullName')} error={!!errors.fullName} helperText={errors.fullName?.message}></TextField>
-          <TextField label="User Name" fullWidth margin="normal" {...register('userName')} error={!!errors.userName} helperText={errors.userName?.message}></TextField>
-          <TextField label="Email" fullWidth margin="normal" {...register('email')} error={!!errors.email} helperText={errors.email?.message}></TextField>
-          <TextField label="Phone Number" fullWidth margin="normal" {...register('phoneNumber')} error={!!errors.phoneNumber} helperText={errors.phoneNumber?.message}></TextField>
-          <TextField label="Password" fullWidth margin="normal" {...register('password')} error={!!errors.password} helperText={errors.password?.message}></TextField>
+          <TextField label="Full Name"  {...register('fullName')} error={!!errors.fullName} helperText={errors.fullName?.message}></TextField>
+          <TextField label="User Name"  {...register('userName')} error={!!errors.userName} helperText={errors.userName?.message}></TextField>
+          <TextField label="Email"  {...register('email')} error={!!errors.email} helperText={errors.email?.message}></TextField>
+          <TextField label="Phone Number"  {...register('phoneNumber')} error={!!errors.phoneNumber} helperText={errors.phoneNumber?.message}></TextField>
+          <TextField label="Password"  {...register('password')} error={!!errors.password} helperText={errors.password?.message}></TextField>
 
           {serverError && <Typography color="error">{serverError}</Typography>}
           {success && <Typography color="success">{success}</Typography>}

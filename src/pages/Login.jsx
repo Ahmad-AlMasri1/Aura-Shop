@@ -46,8 +46,8 @@ export default function Login() {
             Login
           </Typography>
           <Box component="form" onSubmit={handleSubmit(onSubmit)}>
-            <TextField label="Email" fullWidth margin="normal" {...register('email')} error={!!errors.email} helperText={errors.email?.message}></TextField>
-            <TextField label="Password" fullWidth margin="normal" {...register('password')} error={!!errors.password} helperText={errors.password?.message}></TextField>
+            <TextField label="Email" {...register('email')} error={!!errors.email} helperText={errors.email?.message}></TextField>
+            <TextField label="Password" {...register('password')} error={!!errors.password} helperText={errors.password?.message}></TextField>
   
             {serverError && <Typography color="error">{serverError}</Typography>}
             {success && <Typography color="success">{success}</Typography>}

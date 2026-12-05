@@ -4,7 +4,7 @@ import router from './router'
 import { QueryClientProvider , QueryClient} from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { ToastContainer } from 'react-toastify'
-import { ThemeProvider } from '@emotion/react'
+import { ThemeProvider } from '@mui/material/styles'
 import getTheme from './theme'
 
 import useThemeStore from './store/useThemeStore'
@@ -14,11 +14,13 @@ export default function App() {
 
   const mode = useThemeStore((state) => state.mode);
 
+  const theme = getTheme(mode);
+
   const queryClient = new QueryClient();
 
   return (
     <>
-      <ThemeProvider theme={getTheme(mode)}>
+      <ThemeProvider theme={theme}>
         <QueryClientProvider client={queryClient}>
           <CssBaseline />
           <RouterProvider router={router} />

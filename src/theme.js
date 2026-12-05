@@ -1,21 +1,43 @@
 import React from 'react'
 import { createTheme } from '@mui/material/styles';
 
+const lightPalette = {
+    mode: 'light',
+    background:{
+        default:'#f5f5f5'
+    },
+    
+}
+
+const darkPalette = {
+    mode: 'dark',
+    background:{
+        default:'#121212'
+    },
+    
+}
+
+
 const getTheme = (mode) => createTheme({
-        body: {
-            backgroundColor: mode === 'light' ? '#f5f5f5' : '#121212',    
-        },
-        palette: {
-            mode: mode,
-            primary: {
-                main: mode === 'light' ? '#454652' :  '#dedede', 
-            },
-        },
+        palette: mode === 'light' ? lightPalette : darkPalette,
         typography: {
-            fontFamily: 'Roboto, Arial, sans-serif',   
+            fontFamily: 'Roboto, Arial, sans-serif',
+            button:{
+                textTransform:'none'
+            }   
         },
-        
-        
+        shape: {
+            borderRadius: 8,
+        },
+        components: {
+            MuiTextField: {
+               defaultProps: { 
+                    fullWidth: true,
+                    margin: 'normal',
+               }
+            }
+        }
+  
 })
 
 export default getTheme;
