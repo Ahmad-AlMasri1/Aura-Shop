@@ -1,5 +1,6 @@
 import React from 'react'
 import { createTheme } from '@mui/material/styles';
+import useLanguageStore from './store/useLanguageStore';
 
 const lightPalette = {
     mode: 'light',
@@ -21,7 +22,7 @@ const darkPalette = {
 const getTheme = (mode) => createTheme({
         palette: mode === 'light' ? lightPalette : darkPalette,
         typography: {
-            fontFamily: 'Roboto, Arial, sans-serif',
+            fontFamily: useLanguageStore.getState().language === 'ar' ? 'Cairo Variable' : 'Roboto',
             button:{
                 textTransform:'none'
             }   

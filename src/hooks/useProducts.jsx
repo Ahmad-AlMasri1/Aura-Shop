@@ -1,7 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import React from 'react';
 import axiosInstance from '../api/axiosInstance.js';
+import useLanguageStore from '../store/useLanguageStore';
 export default function useProduct({sortBy , order , min , max , byCategory}) {
+    const language = useLanguageStore((state)=>state.language); 
     const getProduct = async()=>{
 
         if(byCategory === 'all'){
@@ -22,7 +24,7 @@ export default function useProduct({sortBy , order , min , max , byCategory}) {
     
     const query = useQuery({
 
-        queryKey:['product', 'en', sortBy , order , min , max , byCategory],
+        queryKey:['product', language, sortBy , order , min , max , byCategory],
         queryFn:getProduct,
         staleTime:1000 *60 * 5
         
