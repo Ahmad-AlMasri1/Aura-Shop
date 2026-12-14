@@ -7,6 +7,7 @@ import Register from "./pages/Register";
 import ProductDetails from "./components/ProductDetails";
 import Cart from "./pages/Cart";
 import ProtectedRouter from "./ProtectedRouter";
+import Checkout from "./pages/Checkout";
 const router = createBrowserRouter([
 
     {
@@ -26,8 +27,14 @@ const router = createBrowserRouter([
                 children:[
                     {
                         path:'cart',
-                        element: <Cart />
+                        element: <Cart />,
+ 
+                    },
+                    {
+                        path:'checkout',
+                        element:<Checkout />
                     }
+
                 ]
             }
         ]

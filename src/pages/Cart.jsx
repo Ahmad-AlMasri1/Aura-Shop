@@ -3,17 +3,13 @@ import React from 'react'
 import useCart from '../hooks/useCart.jsx';
 import useAuthStore from '../store/useAuthStore.jsx';
 
-import { CircularProgress, Typography } from '@mui/material';
+import { CircularProgress, Typography , Button } from '@mui/material';
+import { Link } from 'react-router-dom';
 
 export default function Cart() {
 
-    const token = useAuthStore((state) => state.token);
-
     const {data, isLoading, isError, error} = useCart(); 
 
-    if(!token){
-        return <Typography>Please log in to view your cart.</Typography>
-    }
 
     if(isLoading){
     return <CircularProgress/>
@@ -21,7 +17,7 @@ export default function Cart() {
     if(isError){
         return <div>Error: {error.message}</div>
     }
-    console.log(data);
+    
     return (
         <>
             {data?.items?.map((item) => (
@@ -33,6 +29,8 @@ export default function Cart() {
                 </div>
                 
             ))}
+
+            <Button variant="contained" component={Link} to="/checkout">Proceed to Checkout</Button>
         </>
     )
 }

@@ -2,7 +2,7 @@ import React from 'react'
 
 import useAuthStore from './store/useAuthStore';
 
-import { Navigate , Outlet } from 'react-router'
+import { Navigate , Outlet } from 'react-router-dom'
 
 export default function ProtectedRouter() {
 
